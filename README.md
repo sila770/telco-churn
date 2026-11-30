@@ -1,6 +1,6 @@
 # Predicting Customer Churn for a Telecom Provider
 
-Group project for **Data Science and AI ‚Äì Assignment 2 (Option A)**, Prof. Hunter Yan.
+Group project for **Data Science and AI – Assignment 2 (Option A)**, Prof. Hunter Yan.
 
 We predict which customers of a telecom provider are likely to cancel (churn) so that a retention team can act before they leave. The project covers the full data science workflow: cleaning, exploratory analysis, feature engineering, training and comparing three classifiers, tuning the decision cutoff, checking fairness, and exporting the final model.
 
@@ -28,7 +28,7 @@ At the chosen **0.40 cutoff**, the Random Forest catches **64.7%** of churners (
 **Option 1: Google Colab (easiest, nothing to install)**
 1. Open `notebook/Assignment_2.ipynb` on GitHub and click **Open in Colab**, or upload it at [colab.research.google.com](https://colab.research.google.com).
 2. Upload `data/WA_Fn-UseC_-Telco-Customer-Churn.csv` to the Colab session.
-3. Click **Runtime ‚Üí Run all**.
+3. Click **Runtime → Run all**.
 
 **Option 2: Locally (Jupyter)**
 ```bash
@@ -72,7 +72,7 @@ X_new = pd.DataFrame([customer])[model.feature_names_in_]
 prob = model.predict_proba(X_new)[0, 1]
 print(f"Churn probability: {prob:.1%}")
 print("Flag for retention" if prob >= 0.40 else "No action")   # 0.40 = our business cutoff
-# Output: Churn probability: 76.0% ‚Üí Flag for retention
+# Output: Churn probability: 76.0% → Flag for retention
 ```
 
 ## Dataset source documentation
@@ -82,10 +82,10 @@ print("Flag for retention" if prob >= 0.40 else "No action")   # 0.40 = our busi
 | **Dataset** | Telco Customer Churn |
 | **Source** | Kaggle, uploaded by BlastChar: https://www.kaggle.com/datasets/blastchar/telco-customer-churn |
 | **Original creator** | IBM (sample dataset from IBM Cognos Analytics / Watson Analytics) |
-| **Licence** | Data files ¬© Original Authors (as listed on Kaggle). Publicly available, used for educational purposes only |
+| **Licence** | Data files © Original Authors (as listed on Kaggle). Publicly available, used for educational purposes only |
 | **Date accessed / downloaded** | 24 November 2026 |
 | **File** | `WA_Fn-UseC_-Telco-Customer-Churn.csv` (Kaggle version 1, 977,501 bytes) |
-| **Size** | 7,043 rows (customers) √ó 21 columns |
+| **Size** | 7,043 rows (customers) × 21 columns |
 | **Target** | `Churn` (Yes = customer left in the last month). 1,869 Yes (26.5%) and 5,174 No (73.5%) |
 
 **Columns:** demographics (`gender`, `SeniorCitizen`, `Partner`, `Dependents`), account details (`tenure`, `Contract`, `PaperlessBilling`, `PaymentMethod`, `MonthlyCharges`, `TotalCharges`), services (`PhoneService`, `MultipleLines`, `InternetService`, `OnlineSecurity`, `OnlineBackup`, `DeviceProtection`, `TechSupport`, `StreamingTV`, `StreamingMovies`), the identifier `customerID`, and the target `Churn`.
@@ -99,9 +99,9 @@ print("Flag for retention" if prob >= 0.40 else "No action")   # 0.40 = our busi
 6. **Outliers:** the 2.5 SD rule flagged only `TotalCharges` (90 customers, right-skewed). They were **kept** as genuine long-tenure customers.
 7. **Category merging:** "No internet service" and "No phone service" were merged into "No".
 8. **Feature engineering:**
-   - `TenureGroup` bins tenure into 0‚Äì12, 13‚Äì24, 25‚Äì48 and 49+ months.
+   - `TenureGroup` bins tenure into 0–12, 13–24, 25–48 and 49+ months.
    - `NumAddOns` counts the 6 add-on services.
-   - `AvgMonthlySpend` = `TotalCharges` √∑ `tenure`. It was excluded from Logistic Regression because it correlates 0.996 with `MonthlyCharges`.
+   - `AvgMonthlySpend` = `TotalCharges` ÷ `tenure`. It was excluded from Logistic Regression because it correlates 0.996 with `MonthlyCharges`.
 9. **Encoding:** 17 categorical columns were one-hot encoded with `drop_first=True`.
 10. **Split and scaling:** an 80/20 stratified train/test split (`random_state=42`). Numeric features were standardised for Logistic Regression only, with the scaler fitted on the training set. The Random Forest uses unscaled values.
 
@@ -110,14 +110,14 @@ print("Flag for retention" if prob >= 0.40 else "No action")   # 0.40 = our busi
 | Student ID | Responsibility |
 |---|---|
 | BMT28053 | Project lead, report assembly, ethics declaration, submission |
-| BMT28091 | Data loading, cleaning, EDA, feature engineering (notebook sections 1‚Äì4) |
-| BMT28006 | Modelling, evaluation, cutoff tuning, fairness, model export (notebook sections 5‚Äì9) |
+| BMT28091 | Data loading, cleaning, EDA, feature engineering (notebook sections 1–4) |
+| BMT28006 | Modelling, evaluation, cutoff tuning, fairness, model export (notebook sections 5–9) |
 | BMT28082 | GitHub repository, README and dataset documentation, demo video |
 
 ## References
 
 - BlastChar. (2018). *Telco customer churn* [Data set]. Kaggle. https://www.kaggle.com/datasets/blastchar/telco-customer-churn
-- Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825‚Äì2830.
+- Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830.
 
 ## AI use
 
